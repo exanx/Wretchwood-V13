@@ -1,0 +1,965 @@
+============================================================================
+WRETCHWOOD STATE HOSPITAL — ALL IN-GAME COLLECTIBLE NOTES & DOCUMENTS
+============================================================================
+
+Generated directly from src/game/storyData.ts
+Summary:
+  - Active In-World Collectible Notes: 18
+  - Legacy / Replaced Note Variants in Source: 3
+  - Starting & Story-Triggered Journal Entries: 7
+  - Key & Keycard Diary Records: 5
+  - Total Entries in DIARY_ENTRIES: 33
+
+============================================================================
+SECTION 1: ACTIVE IN-WORLD COLLECTIBLE NOTES & DOCUMENTS (18)
+============================================================================
+
+----------------------------------------------------------------------------
+1. Maintenance Log: Oct 1979
+----------------------------------------------------------------------------
+ID: note_utility_key
+Code: MEMO 106
+Category: log
+Subtitle: Reception · Internal Memo
+Location: 1F Reception Desk (rebinds legacy note_reception_orderly_memo)
+Zone: first_floor
+Author: Arthur Pendelton, Chief Plant Engineer
+Date: 1979-10-18
+Clue Highlight: Spare Utility Plant key locked inside Locker #4 in the Doctor's Lounge.
+
+[PAPER INSPECTION — FRONT]
+Header: MAINTENANCE LOG — OCT 1979 (Internal Memo)
+Title: Maintenance Log: Oct 1979
+Subtitle: Reception · Triage & Admissions
+Date: OCT 1979
+Author: Arthur Pendelton, Chief Plant Engineer
+Stamp: [INTERNAL MEMO]
+
+MAINTENANCE LOG — OCT 1979 (Internal Memo)
+
+From: Arthur Pendelton, Chief Plant Engineer
+
+To: Night Shift Maintenance
+
+Following tonight's internal relay fault and east wing blackout, Dr. Mercer ordered the main breaker room sealed until the board finishes their 'review.' He pulled the spare Utility Plant key off my hook and told me to lock it inside Locker #4 in the Doctor's Lounge. If the generators trip again, don't ask me why we're running this whole asylum on one padlocked fuse box.
+
+[PAPER INSPECTION — REVERSE / BACK]
+Title: SCRATCHED ON BACK (DO NOT FILE)
+
+It wasn't a fault. I saw Dr. Mercer throw the main disconnect himself at 23:14.
+
+When I caught him locking the panel, he backed me against the concrete wall and told me if I breathe a word of it to Security, the police, or my own crew, he'll bury my license and make sure nobody believes a word—and he knew which street my wife walks home on.
+
+I logged it as a relay fault like he ordered. God forgive me, I don't know what he's hiding down here, and I'm terrified to tell anyone.
+
+[NOTEBOOK ENTRY TEXT]
+Official memo cites an "internal relay fault" and states the spare Utility Plant key is locked inside Locker #4 in the Doctor's Lounge.
+
+Scrawled on the back, Chief Plant Engineer Arthur Pendelton confesses he saw Dr. Mercer cut the main breaker himself at 23:14—and Mercer threatened him into telling no one.
+
+----------------------------------------------------------------------------
+2. Visitor Sign-In Sheet
+----------------------------------------------------------------------------
+ID: note_visitor_sheet
+Code: LOG 106
+Category: log
+Subtitle: Reception Window Clipboard
+Location: 1F Reception Window Clipboard
+Zone: first_floor
+
+[PAPER INSPECTION — FRONT]
+Header: WRETCHWOOD STATE HOSPITAL · RECEPTION
+Title: Visitor Sign-In Sheet
+Subtitle: Reception Window Clipboard
+
+10/13/79 — F. Franklin — Visiting E. Franklin (Ward 02 Female) — Escorted by Fr. Alvaro Mendez.
+
+[NOTEBOOK ENTRY TEXT]
+10/13/79 — F. Franklin — Visiting E. Franklin (Ward 02 Female) — Escorted by Fr. Alvaro Mendez.
+
+----------------------------------------------------------------------------
+3. Security Duty Log (19)
+----------------------------------------------------------------------------
+ID: note_code_prefix
+Code: SEC 19
+Category: log
+Subtitle: Security Room · First Door Beside Elevator
+Location: 1F Security Room Desk (rebinds legacy note_security_incident_log)
+Zone: first_floor
+Date: 1979-10-18
+Clue Highlight: Ward 1 Prefix: 19 · Pair with Nurse's Station suffix.
+
+[PAPER INSPECTION — FRONT]
+Header: WRETCHWOOD SECURITY POST · DUTY LOG
+Title: Security Duty Log (19)
+Subtitle: Security Room · Beside Elevator
+Date: 10/18/79 · 23:14
+Stamp: [PREFIX: 19]
+
+SHIFT PASS — WARD 1 (PREFIX): 19
+
+Reminder: Pair with Nurse's Station suffix before opening.
+
+10/18/79 — 23:14: Main breaker dropped. Town grid reads NORMAL on outside relay. No one signed out a utility corridor pass on my watch. Assuming internal relay failure—waiting on Pendelton's report before logging in the master book.
+
+[NOTEBOOK ENTRY TEXT]
+SHIFT PASS — WARD 1 (PREFIX): 19
+
+Reminder: Pair with Nurse's Station suffix before opening.
+
+10/18/79 — 23:14: Main breaker dropped. Town grid reads NORMAL on outside relay. No one signed out a utility corridor pass on my watch. Assuming internal relay failure—waiting on Pendelton's report before logging in the master book.
+
+----------------------------------------------------------------------------
+4. ER Trauma Intake — Safe Prefix (38)
+----------------------------------------------------------------------------
+ID: note_er_intake_38
+Code: ER-105
+Category: log
+Subtitle: Emergency Department · Room ER-105
+Location: 1F ER / Trauma Room 105 Desk
+Zone: first_floor
+Author: Charge Nurse R. Alvarez
+Date: 1979-10-17
+Clue Highlight: Security Safe First 2 Digits: 38 · Pre-op, Elizabeth whispered "Marbas... non discedam."
+
+[PAPER INSPECTION — FRONT]
+Header: EMERGENCY DEPARTMENT · TRIAGE & RESUSCITATION LOG
+Title: ER Trauma Intake — Safe Prefix
+Subtitle: Emergency Department · Room ER-105
+Date: 1979-10-17 · 16:40 PM
+Author: Charge Nurse R. Alvarez
+Stamp: [CODE PREFIX: 38]
+
+PATIENT: FRANKLIN, ELIZABETH (AGE 12). Brought through Trauma Bay 2 for cranial laceration dressing saturation after violent head trauma in Suite 4, prior to transfer to 2F Operating Room 1 for Dr. Mercer's 19:00 procedure.
+
+Patient exhibited extreme strength, snapped leather wrist restraints, and spoke a foreign language that sounded like Latin—"Marbas... non discedam." Her mother previously confirmed she has no knowledge of that language.
+
+Security Safe Prefix (FIRST 2 DIGITS):  3  -  8
+
+Stat toxicology requisition with the LAST 2 DIGITS was sent to Outpatient Blood & X-Ray Lab (Room 111).
+
+Handwritten Note: Safe Prefix = 38. Left an unused NiCd lantern cell on the instrument tray in Trauma Bay 2.
+
+[PAPER INSPECTION — REVERSE / BACK]
+Title: NIGHT NURSE MARGIN NOTE — 22:40 PM
+
+She came back from the operating room dead silent—hasn't moved a muscle or uttered a word since 20:30. Dr. Mercer says she is still deeply unconscious under heavy post-op sedation and barred anyone from checking past the observation glass.
+
+Hard to believe it's the same girl who snapped leather straps in Bay 2 this afternoon and stared straight at the ceiling vents whispering: "MORS... MORS... AD EAM VENIT."
+
+[NOTEBOOK ENTRY TEXT]
+Pre-op (Oct 17, 16:40): Elizabeth Franklin (12) passed through Trauma Bay 2 prior to her 19:00 surgery, snapped leather restraints, and whispered Latin toward the vents.
+
+Post-op margin note (22:40): Nurses report she has not moved or made a sound since surgery; Dr. Mercer told staff she is still deeply unconscious under heavy sedation and forbade entering past the glass.
+
+Security Safe Prefix (First 2 Digits): 38. Remaining two digits logged in Outpatient Blood & X-Ray Lab (Room 111).
+
+----------------------------------------------------------------------------
+5. OPD Chaplain Triage Note
+----------------------------------------------------------------------------
+ID: note_opd_alvaro_consult
+Code: OPD 107
+Category: log
+Subtitle: OPD Exam Suite · Room 107
+Location: 1F OPD Room 107 Desk
+Zone: first_floor
+Author: Nurse M. Delgado, R.N.
+Date: 1979-10-13
+Clue Highlight: Fr. Alvaro's creature-description note is locked inside the 2F Chapel office cabinet.
+
+[PAPER INSPECTION — FRONT]
+Header: OUTPATIENT EXAM SUITE · NURSING INCIDENT NOTE
+Title: Chaplain Alvaro Triage Note
+Subtitle: OPD Exam Suite · Room 107
+Date: 1979-10-13 · 16:20 PM
+Author: Nurse M. Delgado, R.N.
+
+Brought Father Alvaro Mendez here directly from Ward 02 Female after Elizabeth Franklin struck him in the head with a water glass during bedside prayer, leaving a depressed temporal skull fracture.
+
+His condition was severe, though he remained alert at first and kept asking for his Roman Ritual (Rituale Romanum) to be brought down from 2F Chapel (Room 208). Dr. Mercer stepped in and forbade him from doing anything at all—said Father Alvaro was in no state for clergy duties and needed an immediate operation for his fractured skull.
+
+Right before he was wheeled toward the operation, he deteriorated fast and lost consciousness—the doctor called it an acute epidural hematoma expanding beneath the fracture. Before he went under, Father Alvaro scribbled down a description of some creature with shaking hands and told me to take the note and lock it in the chapel office cabinet. I did exactly what he told me.
+
+He never woke up on my shift; he's being transferred unconscious to an outside hospital for neurosurgical care.
+
+For Security Safe clearance, confirm the last two digits at Blood & X-Ray Lab (Room 111) across the concourse.
+
+Handwritten Note: Left a spare camcorder-compatible NiCd battery pack in the exam room cabinet beside the curtains.
+
+[PAPER INSPECTION — REVERSE / BACK]
+Title: PRIVATE NOTE — M. DELGADO
+
+Elizabeth was moved out of Ward 02 Female to Inpatient Wing Room 12 tonight after the attack. Dr. Mercer banned any clergy from visiting her again. I locked Father Alvaro's description inside the Chapel office cabinet and took the key off the hook—nobody down here needs to read what he drew.
+
+[NOTEBOOK ENTRY TEXT]
+Nurse M. Delgado treated Fr. Alvaro Mendez after Elizabeth fractured his skull in Ward 02 Female. Despite his severe condition, he asked for his Roman Ritual from 2F Chapel, though Dr. Mercer forbade him from doing anything because he needed urgent skull-fracture surgery.
+
+Right before the operation, Alvaro lost consciousness from an acute epidural hematoma. Before he passed out, he wrote down a description of a creature and told Nurse Delgado to lock it inside the 2F Chapel office cabinet—and she did. He was transferred unconscious to another hospital.
+
+----------------------------------------------------------------------------
+6. Blood & X-Ray Lab — Safe Suffix (14)
+----------------------------------------------------------------------------
+ID: note_lab_suffix_14
+Code: LAB 111
+Category: log
+Subtitle: Outpatient Blood Lab · Room 111
+Location: 1F Blood & X-Ray Lab 111 Bench
+Zone: first_floor
+Author: Dr. E. Marlowe, M.D.
+Date: 1979-10-17
+Clue Highlight: Security Safe Last 2 Digits: 14 · Full Safe Code: 3814 (Room 103).
+
+[PAPER INSPECTION — FRONT]
+Header: OUTPATIENT BLOOD & X-RAY LAB · STAT REQUISITION
+Title: Toxicology Log & Safe Suffix
+Subtitle: Blood & X-Ray Lab · Room 111
+Date: 1979-10-17 · 23:55 PM
+Author: Dr. E. Marlowe, M.D.
+Stamp: [CODE SUFFIX: 14]
+
+Specimen #79-EF (drawn pre-op prior to 19:00 surgery): Dark emesis & CSF smear negative for bacterial or viral pathogens; slides show dense iron-oxide crystallization.
+
+All routine diagnostics halted by Superintendent Mercer.
+
+Security Office Key Safe Suffix (LAST 2 DIGITS):  1  -  4
+
+Enter combined code [ 3 8 1 4 ] at the Security Office Key Safe (Room 103) to recover the Ward 01 Male Brass Key.
+
+Handwritten Note: Safe Suffix = 14. Full Security Key Safe Code = 3814. Spare battery pack left on the stainless prep table.
+
+[PAPER INSPECTION — REVERSE / BACK]
+Title: X-RAY ARCHIVE NOTE
+
+Elizabeth's cranial X-rays were pulled from the lightbox and carried to 2F Surgery / Suite 4 records.
+
+If the Utility Plant key isn't in Ward 01 Male, check the Ward 01 duty desk—Orderly Miller panicked during the quarantine sweep.
+
+[NOTEBOOK ENTRY TEXT]
+Pre-op black bile and CSF smears showed non-biological iron crystallization. Routine lab diagnostics suspended by Dr. Mercer.
+
+Security Office Key Safe Suffix (Last 2 Digits): 14. Combined code 3814 unlocks the Ward 01 Male key safe in Security (Room 103).
+
+----------------------------------------------------------------------------
+7. Dr. Mercer Desk Memo
+----------------------------------------------------------------------------
+ID: note_mercer_room115
+Code: RM 115
+Category: log
+Subtitle: Consultation Room 115 (Doctor Room 4)
+Location: 1F Dr. Mercer Office (Room 115) Desk
+Zone: first_floor
+Author: Dr. A. Mercer, M.D.
+Date: 1979-10-17
+Clue Highlight: Take Doctors' Lounge Key from Room 115 desk -> recover Ward 02 Key inside Room 117.
+
+[PAPER INSPECTION — FRONT]
+Header: DR. A. MERCER, M.D. · CONSULTATION SUITE 115
+Title: Mercer Quarantine Directive
+Subtitle: Doctor Room 4 · Cardiology / Admin
+Date: 1979-10-17 · 22:50 PM
+Author: Dr. A. Mercer, M.D.
+Stamp: [LOUNGE KEY ATTACHED]
+
+I have sealed Ward 02 Female under emergency quarantine. The Ward 02 Quarantine Key is stored inside the Doctors' Lounge (Room 117) Pantry Keybox so no floor orderly re-opens the east wing tonight.
+
+My brass Lounge Key is left on this desk for the attending surgical team.
+
+Proceed north through the Rear Doctor Foyer to Room 117 (Doctors' Lounge) when ready.
+
+Handwritten Note: Lounge Key is on this desk. Ward 02 Key is inside the Room 117 Pantry Keybox.
+
+[PAPER INSPECTION — REVERSE / BACK]
+Title: WARNING — ROOM 117
+
+Dr. Halvorsen came straight down from Elizabeth's surgery looking wrong—pale, stiff, barely blinking. He didn't answer anyone in the hallway and walked directly onto the West leather sofa in the Doctors' Lounge.
+
+Whatever you do inside Room 117, stay away from the West sofa.
+
+[NOTEBOOK ENTRY TEXT]
+Mercer sealed Ward 02 Female and locked its quarantine key inside the Doctors' Lounge (Room 117) Pantry Keybox. Reverse warns that Dr. Halvorsen looked disturbed straight after Elizabeth's surgery and sat on the West sofa.
+
+----------------------------------------------------------------------------
+8. Doctor's Lounge Door Note
+----------------------------------------------------------------------------
+ID: note_lounge_key
+Code: NOTE 117
+Category: log
+Subtitle: Doctor's Lounge Entrance
+Location: 1F Posted Beside Doctor's Lounge Door
+Zone: first_floor
+Clue Highlight: Dr. Jameson left the Doctor's Lounge key on the back desk inside Ward 1.
+
+[PAPER INSPECTION — FRONT]
+Header: DOCTOR'S LOUNGE DOOR NOTE
+Title: Doctor's Lounge Door Note
+Subtitle: Posted at Doctor's Lounge Entrance
+
+To whoever gets stuck closing up tonight—
+
+Dr. Jameson bolted out of Ward 1 when the screaming started and took the Doctor's Lounge key in his coat pocket. Last I saw, he tossed his clipboard and ring on the back desk inside Ward 1 when they called the code black. Get it there. I'm not stepping back in that room.
+
+[NOTEBOOK ENTRY TEXT]
+To whoever gets stuck closing up tonight—
+
+Dr. Jameson bolted out of Ward 1 when the screaming started and took the Doctor's Lounge key in his coat pocket. Last I saw, he tossed his clipboard and ring on the back desk inside Ward 1 when they called the code black. Get it there. I'm not stepping back in that room.
+
+----------------------------------------------------------------------------
+9. Doctors' Lounge Incident Note
+----------------------------------------------------------------------------
+ID: log_lounge_mercer_memo
+Code: FILE 117-A
+Category: log
+Subtitle: Doctors' Lounge Desk · Room 117
+Location: 1F Doctor's Lounge (Room 117) Desk
+Zone: first_floor
+Author: Nurse E. Holloway, R.N.
+Date: 1979-10-17
+Clue Highlight: Grab the Ward 02 Quarantine Key from the SE Pantry Keybox and stay clear of the West sofa.
+
+[PAPER INSPECTION — FRONT]
+Header: INCIDENT REPORT — ROOM 117 DOCTORS' LOUNGE
+Title: Doctors' Lounge Incident Note
+Subtitle: Doctors' Lounge Desk · Room 117
+Date: 1979-10-17 · 23:20 PM
+Author: Nurse E. Holloway, R.N.
+Stamp: [DO NOT ENTER ALONE]
+
+URGENT NOTICE — TO ON-CALL STAFF
+
+Right after Elizabeth Franklin's operation, Dr. K. Halvorsen (Chief Attending Surgeon) came off the surgical wing looking completely wrong—stiff posture, dead stare, like something else was standing inside his coat. He didn't say a word to anyone. He walked straight through this door, sat directly on the West sofa, pulled an undiluted vial of potassium chloride from his pocket, and injected it straight into himself.
+
+I didn't realize what he'd done until I stepped inside to pick up a transfer document off the center table. The second I reached for it, Dr. Halvorsen lunged up off the West sofa and attacked me with a low, unnatural growl. I tore loose, dropped the file, and ran.
+
+Handwritten Note: Pantry Keybox (SE wall beside exit) holds the Ward 02 Quarantine Key — grab it and RUN! Don't look back at the West sofa.
+
+[PAPER INSPECTION — REVERSE / BACK]
+Title: POSTSCRIPT
+
+Ward 02 Female double doors (East Corridor) unlock with the Ward 02 Quarantine Key. Somebody send Security—the syringe is still on the floor by the sofa.
+
+[NOTEBOOK ENTRY TEXT]
+After Elizabeth's surgery, Dr. K. Halvorsen walked straight into Room 117 looking strangely altered, sat on the West sofa, and injected himself with an undiluted vial of potassium chloride. When Nurse E. Holloway stepped in to pick up a document from the table, he lunged off the sofa and attacked her.
+
+Pantry Keybox (SE wall beside exit) holds the Ward 02 Quarantine Key.
+
+----------------------------------------------------------------------------
+10. Ward 1 Security Notice
+----------------------------------------------------------------------------
+ID: note_ward1_lock
+Code: ORDER W1
+Category: log
+Subtitle: Ward 1 Entrance
+Location: 1F Posted Beside Ward 1 Entrance Door
+Zone: first_floor
+Author: Superintendent Mercer
+Clue Highlight: Split code: First two digits in Security Room · Last two digits in Nurse's Station.
+
+[PAPER INSPECTION — FRONT]
+Header: PER ORDER OF SUPERINTENDENT MERCER
+Title: Ward 1 Security Notice
+Subtitle: Ward 1 Entrance
+Stamp: [SEALED ORDER]
+
+PER ORDER OF SUPERINTENDENT MERCER:
+
+Effective immediately, Ward 1 remains sealed behind a split-code lock. No clergy, family, or floor orderlies permitted.
+
+— First two digits: Security Room (first door beside the elevator).
+
+— Last two digits: Nurse's Station ledger.
+
+[NOTEBOOK ENTRY TEXT]
+PER ORDER OF SUPERINTENDENT MERCER:
+
+Effective immediately, Ward 1 remains sealed behind a split-code lock. No clergy, family, or floor orderlies permitted.
+
+— First two digits: Security Room (first door beside the elevator).
+— Last two digits: Nurse's Station ledger.
+
+----------------------------------------------------------------------------
+11. Nurse's Shift Card (48)
+----------------------------------------------------------------------------
+ID: note_code_suffix
+Code: NUR 48
+Category: log
+Subtitle: Nurse's Station Ledger
+Location: 1F Nurse's Station Desk
+Zone: first_floor
+Clue Highlight: Ward 1 Suffix: 48 · Combined Passcode: 1948.
+
+[PAPER INSPECTION — FRONT]
+Header: NURSE'S STATION · SHIFT CARD
+Title: Nurse's Shift Card (48)
+Subtitle: Nurse's Station Ledger
+Stamp: [SUFFIX: 48]
+
+WARD 1 (SUFFIX): 48
+
+10/17/79: Dr. Mercer took E. into the operating room at 19:00 with Dr. Halvorsen leading the operation. Nobody allowed past the observation glass. They wheeled her back with the surgical gauze already soaked through—hasn't moved or made a sound since. Mercer ordered us not to disturb her bed; says the anesthesia and heavy sedatives are keeping her deeply unconscious.
+
+Still thinking about what Father Alvaro told us before he collapsed prior to his operation and got transferred out—kept begging for her chart until we told him Mercer burned the duplicates. He said: "If you hear her speaking in tongues, do not answer. It is not the girl."
+
+[NOTEBOOK ENTRY TEXT]
+WARD 1 (SUFFIX): 48
+
+10/17/79: Dr. Mercer took E. into surgery at 19:00 with Dr. Halvorsen operating. They wheeled her back silent and motionless with soaked gauze; Mercer forbade disturbing her, claiming heavy sedatives kept her deeply unconscious. Before collapsing prior to his surgery and being moved to another hospital, Fr. Alvaro warned staff not to answer if she spoke in tongues.
+
+----------------------------------------------------------------------------
+12. Torn Patient Chart Fragment (Oct 1979)
+----------------------------------------------------------------------------
+ID: note_ward1_chart
+Code: CHART 79
+Category: log
+Subtitle: Ward 1 Far-End Desk
+Location: Ward 1 Far-End Desk (rebinds legacy note_ward1_transfer_slip)
+Zone: ward_01
+Date: 1979-10-13
+
+[PAPER INSPECTION — FRONT]
+Header: WARD 02 FEMALE — TRANSFERRED CHART FRAGMENT
+Title: Torn Patient Chart Fragment (Oct 1979)
+Subtitle: Orig. Ward 02 Female · Found on Ward 1 Far-End Desk
+Date: Oct 13, 1979
+Stamp: [FRAGMENT]
+
+Patient: Elizabeth Franklin (Ward 02 Female). Restraint broken during bedside prayer — Class IV glass laceration and temporal skull fracture to Chaplain A. Mendez. Immediate neuro-surgical intervention ordered for Mendez; patient condition escalated to serious — transfer ordered to Patient Wing (Rooms 1–12), Room 12.
+
+[NOTEBOOK ENTRY TEXT]
+Orig. Ward 02 Female: Elizabeth Franklin broke restraint during bedside prayer, fracturing Fr. Alvaro Mendez's skull with a glass. Alvaro required immediate neurosurgery; Elizabeth was moved to Patient Wing Room 12 as her condition turned serious.
+
+----------------------------------------------------------------------------
+13. Patient Transfer Notice
+----------------------------------------------------------------------------
+ID: note_p2_suites_lock
+Code: TRANS 79
+Category: log
+Subtitle: Suites 1–4 Main Door · Inpatient Wing
+Location: Inpatient Wing — Posted Beside Suites 1–4 Main Door
+Zone: inpatient_wing
+Author: Dr. A. Mercer, M.D.
+Date: 1979-10-16
+Clue Highlight: Master Keycard returned to Room 12 desk log after intake transfer.
+
+[PAPER INSPECTION — FRONT]
+Header: INPATIENT CARE WING · INTERNAL TRANSFER NOTICE
+Title: Patient Transfer Notice
+Subtitle: Posted Beside Suites 1–4 Main Door
+Date: 1979-10-16
+Author: Dr. A. Mercer, M.D.
+Stamp: [MASTER KEYCARD REQUIRED]
+
+INTERNAL TRANSFER — OCT 1979
+
+Patient: Elizabeth Franklin
+
+Initial Wing: Ward 02 Female -> Inpatient Wing, Room 12 (10/13/79 — severe deterioration).
+
+Final Transfer: Moved from Room 12 to Isolation Suite 4 (10/16/79) per direct order of Dr. A. Mercer for Stage I execution of his newly invented neurological surgery. Suites wing remains sealed under Master Keycard access. Return card to Room 12 desk log after intake transfer.
+
+[NOTEBOOK ENTRY TEXT]
+INTERNAL TRANSFER — OCT 1979
+
+Patient: Elizabeth Franklin. Moved from Ward 02 Female to Room 12 (10/13) upon worsening condition, then to Isolation Suite 4 (10/16) per Dr. Mercer for his newly invented neurological procedure. Return Master Keycard to Room 12 desk log.
+
+----------------------------------------------------------------------------
+14. Admission Log: Rooms 1–4
+----------------------------------------------------------------------------
+ID: note_p2_admission
+Code: ADM 1-4
+Category: log
+Subtitle: Room 3 · Inpatient Wing
+Location: Inpatient Wing — Corridor 1, Room 3 Nightstand
+Zone: inpatient_wing
+Author: Superintendent Directive
+Clue Highlight: NO CLERGY. NO FAMILY OBSERVATION.
+
+[PAPER INSPECTION — FRONT]
+Header: GENERAL PATIENT WING · INTAKE LEDGER
+Title: Admission Log: Rooms 1–4
+Subtitle: Found on Room 3 Nightstand
+Author: Superintendent Directive
+Stamp: [NO CLERGY]
+
+Intake: Elizabeth Franklin — Admitted to Ward 02 Female (regular female ward) by cousin (Blake W. referral). Primary contact: Francesca Franklin. Escalated to Patient Wing, Room 12 on 10/13/79.
+
+Superintendent Directive: NO CLERGY. NO FAMILY OBSERVATION. Patient reports intrusive voices; monitor hourly.
+
+[NOTEBOOK ENTRY TEXT]
+Elizabeth Franklin was initially admitted to Ward 02 Female by cousin Blake W.'s referral (primary contact: Francesca Franklin), then moved to Room 12 on 10/13/79.
+
+Superintendent Directive: NO CLERGY. NO FAMILY OBSERVATION.
+
+----------------------------------------------------------------------------
+15. Night Nurse's Shift Note
+----------------------------------------------------------------------------
+ID: note_p2_transfer
+Code: NURSE 7
+Category: log
+Subtitle: Room 7 · Inpatient Wing
+Location: Inpatient Wing — Corridor 2, Room 7 Nightstand
+Zone: inpatient_wing
+Date: 1979-10-16
+Clue Highlight: Two different voices speaking from Room 12 at 3:00 AM.
+
+[PAPER INSPECTION — FRONT]
+Header: GENERAL PATIENT WING · NIGHT SHIFT LOG
+Title: Night Nurse's Shift Note
+Subtitle: Found on Room 7 Nightstand
+Date: 1979-10-16
+Stamp: [ROOM 12 · 03:00 AM]
+
+Third night in a row the patients in Rooms 10 and 11 complained about two different voices speaking from Room 12 at 3:00 AM. One sounded like a scared girl. The other spoke Latin. Dr. Mercer cleared the hallway himself at dawn and ordered her moved to Suite 4—said her case made her the ideal candidate for his new surgical procedure.
+
+[NOTEBOOK ENTRY TEXT]
+Three straight nights of two voices—a scared girl and Latin—heard from Room 12 at 3:00 AM. At dawn on Oct 16, Dr. Mercer cleared the hall and moved Elizabeth to Suite 4 for his new surgical procedure.
+
+----------------------------------------------------------------------------
+16. Father Alvaro's Torn Note
+----------------------------------------------------------------------------
+ID: note_p2_alvaro
+Code: RM 10
+Category: log
+Subtitle: Room 10 · Inpatient Wing
+Location: Inpatient Wing — Corridor 3, Room 10 Nightstand
+Zone: inpatient_wing
+Author: Fr. Alvaro Mendez
+Date: 1979-10-13
+Clue Highlight: Whatever answered back in Ward 02 Female is not an illness—the full description is locked in the Chapel.
+
+[PAPER INSPECTION — FRONT]
+Header: TORN PERSONAL NOTE · CHAPLAIN A. MENDEZ
+Title: Father Alvaro's Torn Note
+Subtitle: Found on Room 10 Nightstand (carried from Ward 02 / OPD)
+Date: 1979-10-13
+Author: Fr. Alvaro Mendez
+Stamp: [NON DISCEDAM]
+
+Francesca begged me to bless her during visiting hours in Ward 02 Female. I didn't attempt an exorcism—I only prayed beside her bed. She tore straight through the leather restraint, screamed 'Sine me, sacerdos!' and 'Non discedam!', and shattered the water glass against my skull.
+
+Mercer won't let me go back—won't even let them bring my Roman Ritual down. My head is splitting and the room keeps tilting, so listen to me: Mercer isn't looking at an illness. He's looking at what answered back.
+
+[NOTEBOOK ENTRY TEXT]
+Written on Oct 13 before losing consciousness (note likely slipped from a nurse's pocket after the move to Room 12): Fr. Alvaro only prayed beside Elizabeth in Ward 02 Female before she tore her restraint, spoke Latin, and fractured his skull with a water glass. Mercer refused to allow him his Roman Ritual.
+
+----------------------------------------------------------------------------
+17. Mercer's Suite 4 Directive
+----------------------------------------------------------------------------
+ID: note_p2_suite4_log
+Code: SUITE 4
+Category: log
+Subtitle: Suite 4 Desk · Inpatient Wing
+Location: Inpatient Wing — Suite 4 Desk
+Zone: inpatient_wing
+Author: Dr. A. Mercer, M.D.
+Date: 1979-10-17
+Clue Highlight: Telemetry strip proves Elizabeth flatlined at 20:14—eight minutes before Mercer ordered nurses to keep out.
+
+[PAPER INSPECTION — FRONT]
+Header: ISOLATION SUITE 4 · CLINICAL DIRECTIVE
+Title: Mercer's Suite 4 Directive
+Subtitle: Found on Suite 4 Desk
+Date: 1979-10-16 · PRE-OP (UPDATED 10/17 · 20:30)
+Author: Dr. A. Mercer, M.D.
+Stamp: [TRIAL 01 — ISOLATION]
+
+10/16/79 — Subject E. Franklin transferred from Room 12 to Suite 4 as Candidate 01 for my provisional cranial protocol (internal surgical trial). Existing psychiatric anomalies justify strict containment behind sealed observation glass.
+
+2F Chapel remains locked—chaplain's effects sealed upstairs. Do not release patient files to outside clinicians.
+
+---
+
+POST-OP ORDER — 10/17/79 · 20:30 PM
+
+Patient returned from OR-1 following procedure. Maintain heavy sedation hold through 10/19. Deep unconsciousness expected—NO floor nursing staff past observation glass until cleared by me. Bedside monitor rerouted to private desk console; audible alerts off to prevent cranial agitation.
+
+— Dr. A. Mercer, M.D.
+
+[PAPER INSPECTION — REVERSE / BACK]
+Title: CLIPPED TELEMETRY STRIP — SUITE 4 MONITOR (UNIT 04)
+
+[AUTO-PRINT RECORD — THERMAL PAPER]
+
+10/17/79  20:06  |  HR:  38 BPM  |  RESP:  6/MIN  |  IRREGULAR
+
+10/17/79  20:11  |  HR:  14 BPM  |  RESP:  2/MIN  |  BRADYCARDIA
+
+10/17/79  20:14  |  HR:   0 BPM  |  RESP:  0/MIN  |  ** ASYSTOLE **
+
+10/17/79  20:15  |  HR:   0 BPM  |  RESP:  0/MIN  |  FLATLINE
+
+10/17/79  20:22  |  *** REMOTE ALARM: SILENCED (MANUAL) ***
+
+10/17/79  23:00  |  HR:   0 BPM  |  RESP:  0/MIN  |  NO VITAL OUTPUT
+
+10/18/79  06:00  |  HR:   0 BPM  |  RESP:  0/MIN  |  NO VITAL OUTPUT
+
+(Strip ends — torn cleanly off the dispenser roll.)
+
+[NOTEBOOK ENTRY TEXT]
+Mercer transferred Elizabeth from Room 12 to Suite 4 for his newly invented neurological surgery and signed a 20:30 post-op order telling nurses she was deeply sedated and forbidding anyone past the observation glass.
+
+Clipped behind the memo is Suite 4's bedside ECG strip: Elizabeth flatlined (HR: 0, RESP: 0) at 20:14 on Oct 17, and the alarm was manually silenced at 20:22—eight minutes BEFORE Mercer told staff she was still unconscious.
+
+----------------------------------------------------------------------------
+18. Confidential Preliminary Report (Room 117)
+----------------------------------------------------------------------------
+ID: note_p2_halvorsen_death
+Code: PATH 117-B
+Category: log
+Subtitle: Suite 4 / Staff Office · Confidential Slip
+Location: Inpatient Wing — Suite 4 Desk (beside Mercer's Suite 4 Directive)
+Zone: inpatient_wing
+Author: Dr. E. Marlowe, M.D.
+Date: 1979-10-18
+Clue Highlight: Dr. K. Halvorsen died on the West sofa in Room 117 from undiluted potassium chloride.
+
+[PAPER INSPECTION — FRONT]
+Header: EYES ONLY — TO: SUPERINTENDENT A. MERCER, M.D.
+Title: Confidential Preliminary Report (Room 117)
+Subtitle: From: Dr. E. Marlowe, M.D. (Lab / Room 111)
+Date: 1979-10-18 · 07:45 AM
+Author: Dr. E. Marlowe, M.D.
+Stamp: [CONFIDENTIAL]
+
+Arthur—
+
+Dr. K. Halvorsen was found dead at 07:10 this morning on the West leather sofa in the Doctors' Lounge (Room 117). Cause of death appears consistent with acute cardiac arrest following direct self-injection of undiluted potassium chloride; an empty KCl vial and syringe were recovered beside the sofa leg.
+
+Nurse Holloway was treated for bruising following last night's incident when she entered Room 117 for a file.
+
+As you requested, I am holding the toxicology paperwork off the main ledger until you instruct me how to phrase the board filing.
+
+— E. Marlowe
+
+[NOTEBOOK ENTRY TEXT]
+Confidential memo from Dr. E. Marlowe (Lab 111) to Mercer, dated Oct 18 morning: Dr. K. Halvorsen was found dead on the West leather sofa in Room 117 from a self-injected dose of undiluted potassium chloride, with an empty vial and syringe by the sofa. Marlowe notes Mercer asked him to keep the toxicology paperwork off the main ledger.
+
+============================================================================
+SECTION 2: LEGACY / REPLACED COLLECTIBLE NOTE VARIANTS (3)
+============================================================================
+These documents remain in src/game/storyData.ts and PAPER_INSPECT_SPECS,
+but GameEngine.ts rebinds their world props to the newer Part 1B/1C IDs at runtime.
+
+----------------------------------------------------------------------------
+[LEGACY] 1. Night Orderly Key Transfer Memo
+----------------------------------------------------------------------------
+ID: note_reception_orderly_memo
+Code: MEMO 106
+Category: log
+Subtitle: Triage & Admissions Desk · Room 106
+Location: Replaced at runtime on Reception Desk by note_utility_key
+Zone: first_floor
+Author: Orderly M. Miller
+Date: 1979-10-17
+Clue Highlight: Utility Plant key was hidden in Ward 01 or Ward 02; spare ward keys inside Security (Rm 103) Key Safe.
+
+[PAPER INSPECTION — FRONT]
+Header: WRETCHWOOD STATE HOSPITAL · NIGHT SHIFT TRANSFER SLIP
+Title: Utility Key Placement Memo
+Subtitle: Triage & Admissions Desk · Room 106
+Date: 1979-10-17 · 01:40 AM
+Author: Orderly M. Miller
+Stamp: [QUARANTINE HOLD]
+
+Per Superintendent Mercer’s lockdown order, the Power & Utility Plant (Room 118-A) has been deadbolted so nobody restarts the diesel generator before morning.
+
+I took the East Utility Brass Key during my rounds and locked it inside a supply drawer in one of the ground-floor wards—Ward 01 Male or Ward 02 Female.
+
+The emergency bulbs blew while I was bolting the corridor doors. My hands were shaking so badly I cannot remember which ward I left the key in.
+
+Handwritten Note: Check Ward 01 or Ward 02 first. If both ward doors are bolted, spare keys are locked inside Security Office (Rm 103) Key Safe.
+
+[PAPER INSPECTION — REVERSE / BACK]
+Title: SCRIBBLED ON REVERSE
+
+Night Supervisor split the Security Safe 4-digit code after the panic:
+
+• First 2 digits: ER Trauma Intake desk (Room ER-105, South-East Lobby).
+
+• Last 2 digits: Blood & X-Ray Lab (Room 111, North-West Outpatient wing).
+
+Spare NiCd batteries were left in ER Bay 2 & the Clinic.
+
+[NOTEBOOK ENTRY TEXT]
+Per Superintendent Mercer’s lockdown order, the Power & Utility Plant (Room 118-A) was deadbolted and the East Utility Key stashed inside either Ward 01 Male or Ward 02 Female—Miller panicked in the dark and forgot which ward.
+
+Reverse side notes the Security Office (Room 103) Key Safe holds spare ward keys, with its 4-digit code split between ER Intake (ER-105) and Blood & X-Ray Lab (Room 111).
+
+----------------------------------------------------------------------------
+[LEGACY] 2. Security Desk Incident Log
+----------------------------------------------------------------------------
+ID: note_security_incident_log
+Code: SEC 103
+Category: log
+Subtitle: Security & Information Office · Room 103
+Location: Replaced at runtime on Security Desk by note_code_prefix
+Zone: first_floor
+Author: Officer D. Callahan
+Date: 1979-10-17
+Clue Highlight: Key Safe code = [ER-105 Prefix] + [Room 111 Lab Suffix]. Ward 02 sealed by Dr. Mercer.
+
+[PAPER INSPECTION — FRONT]
+Header: WRETCHWOOD SECURITY POST · ROOM 103 LOGBOOK
+Title: Security Safe & Lockdown Log
+Subtitle: Security & Information Office · Room 103
+Date: 1979-10-17 · 02:15 AM
+Author: Officer D. Callahan
+Stamp: [RESTRICTED ACCESS]
+
+All exterior lobby and ambulance doors chained from the inside under State Health Quarantine Order #79-14.
+
+The Ward 01 Male Brass Key is secured inside the east wall Key Safe. Combination was split into two halves [ __ - __ ] across Floor 1F clinical logs:
+
+• Prefix (Digits 1–2): Filed on the Emergency Intake clipboard inside Room ER-105.
+
+• Suffix (Digits 3–4): Filed on the stat requisition inside Blood & X-Ray Lab (Room 111).
+
+Handwritten Note: Key Safe code format: [ER Prefix] + [Blood Lab Suffix]. Open the safe on the Security wall once you have all 4 digits.
+
+[PAPER INSPECTION — REVERSE / BACK]
+Title: WATCH COMMAND ADDENDUM
+
+02:30 AM — Screaming reported from Ward 02 Female before the lights failed.
+
+Dr. Mercer personally sealed Ward 02 Female with a heavy quarantine deadbolt and carried the Ward 02 Key toward his Consultation Office (Room 115) or the Doctors’ Lounge (Room 117).
+
+[NOTEBOOK ENTRY TEXT]
+All exterior gates chained. The Ward 01 Male Brass Key is secured inside the Room 103 wall Key Safe under a split 4-digit combination.
+
+First two digits were logged at Emergency Intake (ER-105); last two digits were sent to Blood & X-Ray Lab (Room 111). Watch notes Dr. Mercer sealed Ward 02 Female and retreated toward Room 115 / Room 117.
+
+----------------------------------------------------------------------------
+[LEGACY] 3. Ward 01 Key Relocation Slip
+----------------------------------------------------------------------------
+ID: note_ward1_transfer_slip
+Code: WARD 01
+Category: log
+Subtitle: Ward 01 Male · Duty Desk
+Location: Replaced at runtime in Ward 1 by note_ward1_chart
+Zone: ward_01
+Author: Night Nurse K. Greer
+Date: 1979-10-17
+Clue Highlight: Utility Key moved to Ward 02 Female Bay 7 · Check Dr. Mercer’s Room 115 for Lounge 117 access.
+
+[PAPER INSPECTION — FRONT]
+Header: WARD 01 MALE · NIGHT NURSING DESK
+Title: Ward 01 Key Relocation Slip
+Subtitle: Ward 01 Male · Duty Desk
+Date: 1979-10-17 · 02:40 AM
+Author: Night Nurse K. Greer
+Stamp: [RELOCATED TO WARD 02]
+
+To Morning Maintenance: Do NOT waste time tearing apart Ward 01 Male—the East Utility Plant Brass Key is NO LONGER HERE.
+
+Orderly Miller grabbed it during the quarantine siren and stashed it inside Ward 02 Female (Bay 7) right before Dr. Mercer bolted the east ward doors.
+
+Dr. Mercer took the Ward 02 Quarantine Key back to his Consultation Room (Room 115) and locked the Doctors’ Lounge (Room 117) behind him.
+
+Handwritten Note: Check Dr. Mercer’s office (Room 115) on the north clinical row for his Doctors’ Lounge Key, then search Room 117.
+
+[PAPER INSPECTION — REVERSE / BACK]
+Title: WASHROOM WARNING
+
+If you hear a stall door rattling in Ward 1 Bathrooms (Room 119), step out and keep your lamp low. Do not linger in the dark.
+
+[NOTEBOOK ENTRY TEXT]
+The East Utility Plant Key is not in Ward 01 Male. Orderly Miller stashed it inside Ward 02 Female (Bay 7) right before Dr. Mercer deadbolted Ward 02.
+
+Mercer carried the Ward 02 Quarantine Key into the Doctors’ Lounge (Room 117) and left his spare Lounge Key on his desk in Consultation Room 115.
+
+============================================================================
+SECTION 3: STARTING & STORY-TRIGGERED JOURNAL ENTRIES (7)
+============================================================================
+These entries are either present in the notebook at the start of the game
+(log_journal_01_oct12, log_journal_02_oct14) or added automatically during story events.
+
+----------------------------------------------------------------------------
+[STARTING] 1. Entry 1 — October 12, 1984
+----------------------------------------------------------------------------
+ID: log_journal_01_oct12
+Code: ENTRY 01
+Category: log (handwritten)
+Date: 1984-10-12
+
+[TEXT]
+I probably shouldn't be taking this assignment on my own, yet here I am packing my gear.
+
+On paper, my editor is sending me to Wretchwood State Hospital to write a retrospective on the 1979 quarantine, covering the alleged possessions and the sudden outbreak that forced the state to seal the place shut. In truth, I volunteered so I could finally find out what happened to Elizabeth. It has been five years, and the guilt still eats at me.
+
+I was the one who recommended Wretchwood to my cousin Francesca. I swore her daughter was dealing with a severe mental illness, not a demon, and promised she could still get spiritual support there. Superintendent Dr. Mercer banned any religious interference with her care, so Francesca quietly pulled aside Father Alvaro, the hospital's own chaplain, and begged him to check on Elizabeth in the regular female ward during regular visiting hours. He wasn't even trying to perform an exorcism—he simply stood by her bedside and started praying. That alone set her off. Francesca told me Elizabeth screamed _"Sine me, sacerdos!"_ and _"Non discedam!"_, pure Latin she never studied, before ripping through a restraint and smashing a heavy glass into Alvaro's skull.
+
+His condition was bad enough that Mercer forbade him from doing anything—even refused his requests for his Roman Ritual from the chapel—saying he needed urgent surgery for the fractured skull. Alvaro lost consciousness right before the operation from the bleed and was transferred to another hospital. He didn't wake up until two days after Elizabeth's operation.
+
+After the attack, they moved Elizabeth from the female ward into Room 12 in the patient wing as her condition worsened, and later into Suite 4—where Mercer talked Francesca into signing off on his newly invented neurological surgery. Elizabeth came out with her head wrapped in blood-soaked gauze, and nobody was allowed near the observation glass. The nurses were told she hadn't stirred or made a sound because she was still deeply unconscious under heavy sedation.
+
+The very next night, the entire hospital suddenly lost power, though the lights in town never even flickered. By the time the backup generators kicked on twenty minutes later, her recovery room was empty. Mercer blamed an internal electrical fault and claimed the anesthesia and pitch dark triggered a panicked flight response, insisting she ripped out her IVs, slipped past the night crew, and ran into the woods. Police and search dogs combed the treeline for days and found nothing.
+
+The next morning, patients started vomiting black bile, and the psychiatric wings erupted into nonstop screaming. Nobody could identify the pathogen, so the health department condemned the building and welded the gates shut.
+
+----------------------------------------------------------------------------
+[STARTING] 2. Entry 2 — October 13, 1984 (8:00 PM)
+----------------------------------------------------------------------------
+ID: log_journal_02_oct14
+Code: ENTRY 02
+Category: log (handwritten)
+Subtitle: Inside Wretchwood State Hospital
+Zone: first_floor
+Date: 1984-10-13
+
+[TEXT]
+I'm past the perimeter fence and standing in the main intake lobby. The air reeks of damp concrete and copper.
+
+I never bought a word of Mercer's story... and it makes my skin crawl knowing he walked away untouched, still working as a private neurological consultant for the state board. Everyone swallowed the story about an electrical fault, even though the lights in town never even flickered. Something about that blackout still stinks.
+
+Tape's rolling. Nearly five years later, Francesca still doesn't know what happened to her daughter. Whatever Mercer did in that operating theater is buried inside these walls—and I'm going to find it tonight.
+
+----------------------------------------------------------------------------
+[STORY] 3. Entry 3 — Inside Ward 02 Female
+----------------------------------------------------------------------------
+ID: log_ward02_breach
+Code: ENTRY 03
+Category: log (handwritten)
+Subtitle: Sequence 1 Complete · Ward 02 Threshold
+Zone: ward_02
+Date: 1984-10-14
+
+[TEXT]
+The quarantine deadbolt finally gave way. I'm inside Ward 02 Female now—the ward where it all started with Father Alvaro—and every hair on my neck is standing straight up.
+
+The power across Floor 1F is completely dead after what happened in the Doctors' Lounge, and my camcorder battery is the only thing keeping the dark off my back.
+
+If that thing in the surgical coat was Dr. Halvorsen... or whatever Marbas left inside his body after he died on that sofa... it knows I'm inside the hospital now.
+
+----------------------------------------------------------------------------
+[STORY] 4. Ward 1 — Elizabeth
+----------------------------------------------------------------------------
+ID: log_journal_ward1_elizabeth
+Code: WARD 01
+Category: log (handwritten)
+Subtitle: Journal Entry · Ward 1
+Zone: ward_01
+Date: 1984-10-14
+
+[TEXT]
+Ward 1 — She was right behind me. Bandages soaked through. She called my name.
+
+----------------------------------------------------------------------------
+[STORY] 5. Doctor's Lounge — The Surgeon
+----------------------------------------------------------------------------
+ID: log_journal_lounge_surgeon
+Code: LOUNGE
+Category: log (handwritten)
+Subtitle: Journal Entry · Doctor's Lounge
+Zone: first_floor
+Date: 1984-10-14
+
+[TEXT]
+That thing in the surgical coat came off the sofa after I pulled the Utility Plant key from Locker #4. When I killed my Flashlight, switched to Night Vision, and held my breath inside the dark, it paused right outside—then drifted backward, lifted off the floor, and vanished in static.
+
+Remember this if it hunts me again: kill the Flashlight immediately and use Night Vision when chased.
+
+----------------------------------------------------------------------------
+[STORY] 6. Utility Plant — Unstable Grid
+----------------------------------------------------------------------------
+ID: log_journal_power_grid
+Code: UTILITY
+Category: log (handwritten)
+Subtitle: Journal Entry · Utility Plant
+Zone: first_floor
+Date: 1984-10-14
+
+[TEXT]
+Cranked the diesel generator back online, though the grid is unstable and keeps surging. The Surgeon is stalking these halls intermittently now—when the overhead lights start flashing rapidly, I only have 20 seconds to cut my Flashlight and hide before he manifests.
+
+----------------------------------------------------------------------------
+[STORY] 7. 1–12 Corridor
+----------------------------------------------------------------------------
+ID: log_journal_corridor_loop
+Code: RM 1-12
+Category: log (handwritten)
+Subtitle: Journal Entry · Inpatient Wing
+Zone: inpatient_wing
+Date: 1984-10-14
+
+[TEXT]
+1–12 Corridor — That hall didn't end. I passed Room 12 four times. I have the Suites keycard. Suite 4 is next.
+
+============================================================================
+SECTION 4: KEY & KEYCARD DIARY RECORDS (5)
+============================================================================
+Recorded in the notebook when collecting keys/keycards.
+
+----------------------------------------------------------------------------
+[ITEM] 1. Ward 01 Male Brass Key
+----------------------------------------------------------------------------
+ID: item_ward01_key
+Code: KEY 01
+Category: item
+Subtitle: Recovered from Security Key Safe (Room 103)
+Zone: first_floor
+Caption: Heavy stamped brass mortise key tagged "WARD 01 MALE".
+
+[TEXT]
+Recovered from the coded Security Key Safe in Room 103 using split combination 3814.
+
+Unlocks the double sage doors into Ward 01 Male along the West Outpatient Corridor.
+
+----------------------------------------------------------------------------
+[ITEM] 2. Doctors’ Lounge Key (Room 117)
+----------------------------------------------------------------------------
+ID: item_lounge_key
+Code: KEY 117
+Category: item
+Subtitle: Recovered from Dr. Mercer’s Desk (Room 115)
+Zone: first_floor
+Caption: Engraved brass staff key belonging to Dr. A. Mercer.
+
+[TEXT]
+Found on Dr. Mercer’s consultation desk in Room 115.
+
+Unlocks the walnut double doors of Doctors’ Lounge & Staff Suite (Room 117) at the north end of the Rear Doctor Foyer.
+
+----------------------------------------------------------------------------
+[ITEM] 3. Ward 02 Female Quarantine Key
+----------------------------------------------------------------------------
+ID: item_ward02_key
+Code: KEY 02
+Category: item
+Subtitle: Recovered from Room 117 Pantry Keybox
+Zone: first_floor
+Caption: Red-tagged quarantine deadbolt key for Ward 02 Female.
+
+[TEXT]
+Snatched from the magnetic Pantry Keybox inside Room 117 as Floor 1F dropped into blackout.
+
+Unlocks the sealed East Corridor double doors leading into Ward 02 Female.
+
+----------------------------------------------------------------------------
+[ITEM] 4. Utility Plant Key
+----------------------------------------------------------------------------
+ID: item_utility_key
+Code: KEY 118
+Category: item
+Subtitle: Recovered from Locker #4 · Doctor's Lounge
+Zone: first_floor
+Caption: Heavy brass auxiliary key stamped for the Utility Plant (Room 118-A).
+
+[TEXT]
+Retrieved from Locker #4 inside the Doctor's Lounge.
+
+Unlocks the Utility Plant doors off the main lobby and east service corridor.
+
+----------------------------------------------------------------------------
+[ITEM] 5. Suites Master Keycard
+----------------------------------------------------------------------------
+ID: item_suites_key
+Code: KEY S1-4
+Category: item
+Subtitle: Recovered from Room 12 · Inpatient Wing
+Zone: inpatient_wing
+Caption: Laminated master access card for Private Nursing Suites 1–4.
+
+[TEXT]
+Recovered from the desk log nightstand inside Room 12.
+
+Unlocks the Suites 1–4 Main Door off the Inpatient Wing concourse.

@@ -1,0 +1,209 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Cormorant Garamond', Georgia, serif;
+    --font-sans: 'Archivo', system-ui, -apple-system, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+    --font-hand: 'Caveat', 'Cormorant Garamond', cursive;
+  }
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    overscroll-behavior: none;
+    background-color: #060807;
+    color: #e6efe7;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-hand {
+  font-family: var(--font-hand);
+}
+
+.font-mono-osd {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.osd-text {
+  text-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.96),
+    0 0 8px rgba(0, 0, 0, 0.72);
+}
+
+.osd-drop {
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.96)) drop-shadow(0 0 6px rgba(0, 0, 0, 0.65));
+}
+
+@keyframes osdRecoverPulse {
+  0%,
+  100% {
+    opacity: 0.28;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+.animate-osd-recover {
+  animation: osdRecoverPulse 1.35s ease-in-out infinite;
+}
+
+/* Subtle forest-obsidian scrollbar for clinical archives */
+.vhs-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.vhs-scroll::-webkit-scrollbar-track {
+  background: #060807;
+}
+.vhs-scroll::-webkit-scrollbar-thumb {
+  background: #242d26;
+}
+.vhs-scroll::-webkit-scrollbar-thumb:hover {
+  background: #52c844;
+}
+
+@keyframes slowFadeInOut {
+  0% {
+    opacity: 0;
+    transform: scale(0.988);
+  }
+  38% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  68% {
+    opacity: 1;
+    transform: scale(1.01);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.018);
+  }
+}
+
+@keyframes slowFadePresents {
+  0% {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+  38% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  66% {
+    opacity: 1;
+    transform: scale(1.008);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.015);
+  }
+}
+
+@keyframes slowFadeInHold {
+  0% {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes softPhosphorBreath {
+  0%,
+  100% {
+    opacity: 0.92;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.015);
+  }
+}
+
+@keyframes softHaloPulse {
+  0%,
+  100% {
+    opacity: 0.65;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+}
+
+@keyframes menuSlideIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(-14px, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.crt-scanlines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 0px,
+    rgba(255, 255, 255, 0) 2px,
+    rgba(0, 0, 0, 0.36) 3px,
+    rgba(0, 0, 0, 0.36) 4px
+  );
+}
+
+.animate-slow-studio {
+  animation: slowFadeInOut 6.4s cubic-bezier(0.37, 0, 0.63, 1) forwards;
+}
+
+.animate-slow-presents {
+  animation: slowFadePresents 5.3s cubic-bezier(0.37, 0, 0.63, 1) forwards;
+}
+
+.animate-slow-fade-in {
+  animation: slowFadeInHold 2.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-phosphor-breath {
+  animation: softPhosphorBreath 9s ease-in-out infinite;
+}
+
+.animate-halo-pulse {
+  animation: softHaloPulse 9s ease-in-out infinite;
+}
+
+.animate-menu-in {
+  animation: menuSlideIn 1.05s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
