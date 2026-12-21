@@ -45,6 +45,12 @@ import {
   PART2D_IDS,
   PART2D_TEXT,
 } from './storyData';
+import {
+  isSurgeonHuntZoneAllowed,
+  SURGEON_DORMANT_MAX_SEC,
+  SURGEON_DORMANT_MIN_SEC,
+  SURGEON_WARNING_DURATION,
+} from './surgeonAI';
 
 test('parsePatientRoomDoorInfo & parsePatientRoomDoorNumber parse Corridors 1, 2, and 3', () => {
   for (let n = 1; n <= 12; n++) {
@@ -370,5 +376,38 @@ test('computeObjectiveBearingDeg computes signed angle regardless of distance', 
   assert.equal(computeObjectiveBearingDeg(0, 0, 0, 0, -0.2), 0);
   assert.equal(computeObjectiveBearingDeg(0, 0, 0, 0.5, 0), 90);
   assert.equal(computeObjectiveBearingDeg(0, 0, 0, 0.005, 0), null);
+});
+
+test('Surgeon hunt covers all 1F and 2F zones only with 25s warning and 90–130s cooldown', () => {
+  assert.equal(SURGEON_WARNING_DURATION, 25);
+  assert.equal(SURGEON_DORMANT_MIN_SEC, 90);
+  assert.equal(SURGEON_DORMANT_MAX_SEC, 130);
+
+  const allowed: string[] = [
+    'first_floor',
+    'inpatient_wing',
+    'ward_01',
+    'ward_02',
+    'forensic_wing',
+    'second_floor',
+    'autopsy',
+    'mental_ward',
+  ];
+  for (const z of allowed) {
+    assert.equal(isSurgeonHuntZoneAllowed(z as any), true, `${z} should allow Surgeon hunt`);
+  }
+
+  const disallowed: string[] = [
+    'basement',
+    'basement_service',
+    'mortuary',
+    'prison',
+    'third_floor',
+    'third_floor_quarters',
+    'third_floor_solarium',
+  ];
+  for (const z of disallowed) {
+    assert.equal(isSurgeonHuntZoneAllowed(z as any), false, `${z} should disallow Surgeon hunt`);
+  }
 });
 

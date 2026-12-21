@@ -1400,30 +1400,31 @@ export class GameEngine {
       }
     }
 
+    const fullDormantSec = this.surgeonDirector.getFullDormantCooldown(this.settings.difficulty);
     const result = this.currentZone
       ? this.surgeonDirector.banishByCrucifix(
           this.currentZone,
           this.playerPos,
           _surgeonLookDir,
-          68,
+          fullDormantSec,
           this.directorCheatsActive
         )
       : 'no_target';
 
     if (result === 'banished_active') {
       this.crucifixCooldown = 22;
-      this.crucifixBanishedTimer = 68;
+      this.crucifixBanishedTimer = Math.round(fullDormantSec);
       this.manualCutTear = 0.22;
       this.audio.playUiSound('haunt_vanish');
       this.hauntPhase = this.surgeonDirector.getHauntPhase();
       this.hauntWarningText = this.surgeonDirector.getWarningText();
-      this.showWhisper('The crucifix blazes — the demon recoils and is banished for now! (22s recharge)', 4.5);
+      this.showWhisper('The crucifix blazes — the demon recoils and is banished until its next hunt!', 4.5);
     } else if (result === 'suppressed_warning') {
       this.crucifixCooldown = 22;
-      this.crucifixBanishedTimer = 68;
+      this.crucifixBanishedTimer = Math.round(fullDormantSec);
       this.hauntPhase = this.surgeonDirector.getHauntPhase();
       this.hauntWarningText = this.surgeonDirector.getWarningText();
-      this.showWhisper('Sacred ward repels the approaching breach! (22s recharge)', 4.0);
+      this.showWhisper('Sacred ward repels the approaching breach until the next hunt!', 4.0);
     } else if (banishedApparition) {
       this.crucifixCooldown = 14;
       this.showWhisper('The apparition dissolves in the crucifix light! (14s recharge)', 3.6);
@@ -8866,30 +8867,47 @@ export class GameEngine {
         mult = THREE.MathUtils.clamp((0.96 + hum) * quickDip, 0.32, 1.06);
       }
 
-      if (!raw && this.isPlaying && this.surgeonDirector.isActiveInScene()) {
-        const sdx = fl.position.x - this.surgeonDirector.position.x;
-        const sdz = fl.position.z - this.surgeonDirector.position.z;
-        const sdSq = sdx * sdx + sdz * sdz;
-        if (sdSq < 7.8 * 7.8) {
-          const prox = 1 - Math.sqrt(sdSq) / 7.8;
-          const pulse = Math.sin(this.elapsed * 31 + fl.phase) * Math.cos(this.elapsed * 47 + fl.phase);
-          if (pulse > 0.22) {
-            mult *= THREE.MathUtils.lerp(1.0, 0.14, prox);
-          } else {
-            mult *= THREE.MathUtils.lerp(1.0, 0.65, prox * 0.6);
-          }
-        }
-      } else if (!raw && this.isPlaying && this.hauntPhase === 'warning') {
-        const pDistSq = fl.position.distanceToSquared(this.playerPos);
-        if (pDistSq < 18.0 * 18.0) {
-          const wProx = 1 - Math.sqrt(pDistSq) / 18.0;
+      if (!raw && this.isPlaying) {
+        if (this.hauntPhase === 'warning') {
+          // Urgent 25-second warning flicker across the entire zone so the player clearly knows to hide.
+          const pDist = fl.position.distanceTo(this.playerPos);
+          const wProx = THREE.MathUtils.clamp(1 - pDist / 32.0, 0.45, 1.0);
           const surge =
-            Math.sin(this.elapsed * 23.0 + fl.phase * 1.7) +
-            Math.cos(this.elapsed * 41.0 + fl.phase * 2.3) * 0.7;
-          if (surge > 0.35) {
-            mult *= THREE.MathUtils.lerp(1.0, 0.12, wProx);
-          } else if (surge < -0.55) {
-            mult *= THREE.MathUtils.lerp(1.0, 0.48, wProx * 0.8);
+            Math.sin(this.elapsed * 26.0 + fl.phase * 1.7) +
+            Math.cos(this.elapsed * 43.0 + fl.phase * 2.3) * 0.78;
+          if (surge > 0.25) {
+            mult *= THREE.MathUtils.lerp(1.0, 0.1, wProx);
+          } else if (surge < -0.5) {
+            mult *= THREE.MathUtils.lerp(1.0, 0.42, wProx * 0.85);
+          }
+        } else if (this.hauntPhase === 'appearing' || this.hauntPhase === 'active' || this.surgeonDirector.isActiveInScene()) {
+          // Sustained flicker across the whole zone while hunting, plus intense drops right around the Surgeon.
+          const huntWave =
+            Math.sin(this.elapsed * 18.5 + fl.phase * 2.1) +
+            Math.cos(this.elapsed * 33.0 + fl.phase * 1.3) * 0.68;
+          if (huntWave > 0.42) {
+            mult *= 0.28;
+          } else if (huntWave < -0.78) {
+            mult *= 0.6;
+          }
+          if (this.surgeonDirector.isActiveInScene()) {
+            const sdx = fl.position.x - this.surgeonDirector.position.x;
+            const sdz = fl.position.z - this.surgeonDirector.position.z;
+            const sdSq = sdx * sdx + sdz * sdz;
+            if (sdSq < 9.0 * 9.0) {
+              const prox = 1 - Math.sqrt(sdSq) / 9.0;
+              const pulse = Math.sin(this.elapsed * 31 + fl.phase) * Math.cos(this.elapsed * 47 + fl.phase);
+              if (pulse > 0.18) {
+                mult *= THREE.MathUtils.lerp(1.0, 0.12, prox);
+              } else {
+                mult *= THREE.MathUtils.lerp(1.0, 0.58, prox * 0.65);
+              }
+            }
+          }
+        } else if (this.hauntPhase === 'vanishing') {
+          const ease = Math.sin(this.elapsed * 9.0 + fl.phase);
+          if (ease > 0.72) {
+            mult *= 0.68;
           }
         }
       }

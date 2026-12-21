@@ -11,7 +11,14 @@ export const PHASE1_SURGEON_ZONES = new Set<ZoneId>([
   'ward_01',
   'ward_02',
   'forensic_wing',
+  'second_floor',
+  'autopsy',
+  'mental_ward',
 ]);
+
+export function isSurgeonHuntZoneAllowed(zoneId: ZoneId): boolean {
+  return PHASE1_SURGEON_ZONES.has(zoneId);
+}
 
 export type SurgeonHauntPhase = 'dormant' | 'warning' | 'appearing' | 'active' | 'vanishing';
 export type SurgeonPose = 'walk' | 'idle' | 'floating' | 'stand_up' | 'scared' | 'crawl' | 'landing';
@@ -96,7 +103,10 @@ const CEILING_SPINE_OFFSETS = [-0.52, -0.26, 0.26, 0.52] as const;
 const NAV_WALL_INFLATE = 0.28;
 const MAX_ASTAR_EXPANSIONS = 2400;
 const PATH_RECALC_INTERVAL = 0.34;
-const WARNING_DURATION = 20.0;
+export const SURGEON_WARNING_DURATION = 25.0;
+export const SURGEON_DORMANT_MIN_SEC = 90.0;
+export const SURGEON_DORMANT_MAX_SEC = 130.0;
+const WARNING_DURATION = SURGEON_WARNING_DURATION;
 const FADE_TRANSITION_DURATION = 2.2;
 const JUMP_DOWN_DURATION = 1.85;
 
@@ -148,6 +158,38 @@ const CURATED_PATROL_ANCHORS: Partial<Record<ZoneId, Array<[number, number]>>> =
     [0.0, -28.5],
     [0.0, -37.5],
     [0.0, -47.5],
+  ],
+  second_floor: [
+    [7.4, 8.3],
+    [0.0, 4.0],
+    [-8.0, 4.0],
+    [-12.0, -2.5],
+    [0.0, -2.5],
+    [10.0, -2.5],
+    [-6.0, -9.5],
+    [6.0, -9.5],
+    [12.5, 4.5],
+  ],
+  autopsy: [
+    [-7.5, 0.0],
+    [-2.0, 0.0],
+    [4.0, 0.0],
+    [0.0, -5.0],
+    [0.0, 5.0],
+    [6.0, -4.5],
+    [-5.0, 4.5],
+  ],
+  mental_ward: [
+    [-14.0, 1.5],
+    [-7.5, 1.5],
+    [0.0, 1.5],
+    [7.5, 1.5],
+    [13.5, 1.5],
+    [-7.0, -5.5],
+    [0.0, -5.5],
+    [7.0, -5.5],
+    [-4.5, 7.0],
+    [5.5, 7.0],
   ],
 };
 
@@ -512,12 +554,27 @@ export class ZoneNavGrid {
       const idx = this.findNearestCellWithStates(ax, az, 0);
       if (idx >= 0) {
         const pt = this.cellCenter(idx);
-        if (!snapped.some((p) => Math.hypot(p.x - pt.x, p.z - pt.z) < 2.2)) {
+        if (
+          !isEnemyPosBlocked(pt.x, pt.z, zone.colliders, []).blocked &&
+          !snapped.some((p) => Math.hypot(p.x - pt.x, p.z - pt.z) < 2.2)
+        ) {
           snapped.push(pt);
         }
       }
     }
-    if (snapped.length < 4) {
+    // Also append walkable interior room points beneath non-exterior light fixtures so the Surgeon searches inside rooms
+    for (const fl of zone.flickerLights) {
+      if (fl.isExterior) continue;
+      const idx = this.findNearestCellWithStates(fl.position.x, fl.position.z, 0);
+      if (idx < 0) continue;
+      const pt = this.cellCenter(idx);
+      if (isEnemyPosBlocked(pt.x, pt.z, zone.colliders, []).blocked) continue;
+      if (!snapped.some((p) => Math.hypot(p.x - pt.x, p.z - pt.z) < 2.6)) {
+        snapped.push(pt);
+      }
+      if (snapped.length >= 28) break;
+    }
+    if (snapped.length < 8) {
       for (let r = 2; r < this.rows - 2; r += 6) {
         for (let c = 2; c < this.cols - 2; c += 6) {
           const idx = r * this.cols + c;
@@ -530,12 +587,12 @@ export class ZoneNavGrid {
           if (!hasMargin) continue;
           const pt = this.cellCenter(idx);
           if (isEnemyPosBlocked(pt.x, pt.z, zone.colliders, []).blocked) continue;
-          if (!snapped.some((p) => Math.hypot(p.x - pt.x, p.z - pt.z) < 4.5)) {
+          if (!snapped.some((p) => Math.hypot(p.x - pt.x, p.z - pt.z) < 3.8)) {
             snapped.push(pt);
           }
-          if (snapped.length >= 14) break;
+          if (snapped.length >= 20) break;
         }
-        if (snapped.length >= 14) break;
+        if (snapped.length >= 20) break;
       }
     }
     if (snapped.length === 0) {
@@ -625,6 +682,66 @@ export class ZoneNavGrid {
     if (this.cells[idx] !== 0) return false;
     const { x, z } = this.cellCenter(idx);
     return !this.isDoorBlockingCell(x, z, doors, colliders, allowUnlockedClosedDoors);
+  }
+
+  public resolveSafeOpenPos(
+    wx: number,
+    wz: number,
+    doors: SwingingDoor[],
+    colliders: AabbCollider[],
+    maxRadiusCells = 7
+  ): { x: number; z: number } {
+    if (!isEnemyPosBlocked(wx, wz, colliders, doors).blocked) {
+      const { idx } = this.worldToCell(wx, wz);
+      if (this.cells[idx] === 0) {
+        return { x: wx, z: wz };
+      }
+    }
+    const { c: c0, r: r0 } = this.worldToCell(wx, wz);
+    let bestPt: { x: number; z: number } | null = null;
+    let bestDistSq = Infinity;
+    for (let rad = 0; rad <= maxRadiusCells; rad += 1) {
+      for (let dr = -rad; dr <= rad; dr += 1) {
+        for (let dc = -rad; dc <= rad; dc += 1) {
+          if (rad > 0 && Math.abs(dr) !== rad && Math.abs(dc) !== rad) continue;
+          const r = r0 + dr;
+          const c = c0 + dc;
+          if (r < 0 || r >= this.rows || c < 0 || c >= this.cols) continue;
+          const idx = r * this.cols + c;
+          if (this.cells[idx] !== 0) continue;
+          const pt = this.cellCenter(idx);
+          if (isEnemyPosBlocked(pt.x, pt.z, colliders, doors).blocked) continue;
+          const dSq = (pt.x - wx) * (pt.x - wx) + (pt.z - wz) * (pt.z - wz);
+          if (dSq < bestDistSq) {
+            bestDistSq = dSq;
+            bestPt = pt;
+          }
+        }
+      }
+      if (bestPt) return bestPt;
+    }
+    // Second pass allowing unlocked closed doors out of tight alcoves
+    for (let rad = 0; rad <= maxRadiusCells; rad += 1) {
+      for (let dr = -rad; dr <= rad; dr += 1) {
+        for (let dc = -rad; dc <= rad; dc += 1) {
+          if (rad > 0 && Math.abs(dr) !== rad && Math.abs(dc) !== rad) continue;
+          const r = r0 + dr;
+          const c = c0 + dc;
+          if (r < 0 || r >= this.rows || c < 0 || c >= this.cols) continue;
+          const idx = r * this.cols + c;
+          if (this.cells[idx] !== 0) continue;
+          const pt = this.cellCenter(idx);
+          if (isEnemyPosBlocked(pt.x, pt.z, colliders, []).blocked) continue;
+          const dSq = (pt.x - wx) * (pt.x - wx) + (pt.z - wz) * (pt.z - wz);
+          if (dSq < bestDistSq) {
+            bestDistSq = dSq;
+            bestPt = pt;
+          }
+        }
+      }
+      if (bestPt) return bestPt;
+    }
+    return { x: wx, z: wz };
   }
 
   public findPath(
@@ -1322,6 +1439,8 @@ export class SurgeonDirector {
   private mixerAccum = 0;
   private alertCooldown = 0;
   private stuckTimer = 0;
+  private stuckRecoverCooldown = 0;
+  private blockedTargets = new Map<string, number>();
   private pendingDoor: SwingingDoor | null = null;
   private postDoorState: 'patrol' | 'investigate' | 'chase' | 'inspect_locker' = 'patrol';
   private lastMovedCheckPos = new THREE.Vector2();
@@ -1438,18 +1557,63 @@ export class SurgeonDirector {
     return raw * Math.max(0.25, this.modelOpacity);
   }
 
+  private targetBlacklistKey(x: number, z: number): string {
+    return `${Math.round(x * 2) / 2},${Math.round(z * 2) / 2}`;
+  }
+
+  private blacklistTarget(x: number, z: number, durationSec = 18.0): void {
+    this.blockedTargets.set(this.targetBlacklistKey(x, z), this.lastElapsed + durationSec);
+  }
+
+  private isTargetBlacklisted(x: number, z: number): boolean {
+    const key = this.targetBlacklistKey(x, z);
+    const exp = this.blockedTargets.get(key);
+    if (exp === undefined) return false;
+    if (this.lastElapsed >= exp) {
+      this.blockedTargets.delete(key);
+      return false;
+    }
+    return true;
+  }
+
+  private recoverFromStuck(zone: BuiltZone, failedTarget?: { x: number; z: number }): void {
+    if (failedTarget) {
+      this.blacklistTarget(failedTarget.x, failedTarget.z, 18.0);
+    }
+    if (!this.navGrid || this.stuckRecoverCooldown > 0) return;
+    this.stuckRecoverCooldown = 0.65;
+    const safe = this.navGrid.resolveSafeOpenPos(
+      this.position.x,
+      this.position.z,
+      zone.swingingDoors,
+      zone.colliders,
+      6
+    );
+    const distNudge = Math.hypot(safe.x - this.position.x, safe.z - this.position.z);
+    if (distNudge > 0.04 && distNudge <= 2.6) {
+      // Gently slide toward the nearest verified open cell so the Surgeon never freezes in corners or alcoves
+      this.position.x = THREE.MathUtils.lerp(this.position.x, safe.x, 0.85);
+      this.position.z = THREE.MathUtils.lerp(this.position.z, safe.z, 0.85);
+      this.lastMovedCheckPos.set(this.position.x, this.position.z);
+    }
+  }
+
+  public getFullDormantCooldown(difficulty: DifficultyMode): number {
+    return this.rollDormantDuration(difficulty);
+  }
+
   private rollDormantDuration(difficulty: DifficultyMode): number {
     if (difficulty === 'hard') {
-      return 100 + Math.random() * 40;
+      return SURGEON_DORMANT_MIN_SEC + Math.random() * 25;
     }
     if (difficulty === 'easy') {
-      return 180 + Math.random() * 40;
+      return 105 + Math.random() * 25;
     }
-    return 125 + Math.random() * 55;
+    return SURGEON_DORMANT_MIN_SEC + Math.random() * (SURGEON_DORMANT_MAX_SEC - SURGEON_DORMANT_MIN_SEC);
   }
 
   private rollActiveDuration(difficulty: DifficultyMode): number {
-    return difficulty === 'easy' ? 40 : 55;
+    return difficulty === 'easy' ? 45 : 60;
   }
 
   private setupMixerActions(loaded: SurgeonLoadedAsset): void {
@@ -1733,6 +1897,8 @@ export class SurgeonDirector {
     this.investigateTimer = 0;
     this.sightMemoryTimer = 0;
     this.stuckTimer = 0;
+    this.stuckRecoverCooldown = 0;
+    this.blockedTargets.clear();
     this.pendingDoor = null;
     this.lastBlockedDoorPos = null;
     this.currentlySpottedFlag = false;
@@ -2180,8 +2346,9 @@ export class SurgeonDirector {
     if (!this.navGrid || !this.isZoneAllowed(zone.zoneId, allowAnyZone)) {
       return 'no_target';
     }
+    const banishDur = minDormantSec > 0 ? minDormantSec : this.rollDormantDuration(this.lastDifficulty);
     if (this.hauntPhase === 'warning') {
-      this.enterDormant(this.lastDifficulty, minDormantSec, playerPos, zone);
+      this.enterDormant(this.lastDifficulty, banishDur, playerPos, zone);
       return 'suppressed_warning';
     }
     if (this.hauntPhase !== 'appearing' && this.hauntPhase !== 'active') {
@@ -2210,7 +2377,7 @@ export class SurgeonDirector {
       return 'no_target';
     }
 
-    this.banishDormantOverride = minDormantSec;
+    this.banishDormantOverride = minDormantSec > 0 ? minDormantSec : this.rollDormantDuration(this.lastDifficulty);
     this.vanishReason = 'crucifix';
     this.isFirstLoungeHunt = false;
     this.jumpDownTimer = 0;
@@ -2394,6 +2561,7 @@ export class SurgeonDirector {
     const candidates = pts.filter((p) => {
       const d = Math.hypot(p.x - this.position.x, p.z - this.position.z);
       if (d < 4.5) return false;
+      if (this.isTargetBlacklisted(p.x, p.z)) return false;
       if (awayFrom && Math.hypot(p.x - awayFrom.x, p.z - awayFrom.z) < 5.5) {
         return false;
       }
@@ -2410,34 +2578,42 @@ export class SurgeonDirector {
         ? candidates.filter((p) => Math.hypot(p.x - this.position.x, p.z - this.position.z) <= 16.0)
         : [];
     const pool = loungePool.length > 0 ? loungePool : candidates.length > 0 ? candidates : pts;
-    const chosen = pool[Math.floor(Math.random() * pool.length)];
-    this.targetPos.set(chosen.x, chosen.z);
-
-    const openPath = this.navGrid.findPath(
-      this.position.x,
-      this.position.z,
-      chosen.x,
-      chosen.z,
-      zone.swingingDoors,
-      zone.colliders,
-      false
-    );
-    if (openPath && openPath.length > 0) {
-      this.waypoints = openPath;
-      this.waypointIdx = 0;
-      return;
+    const tries = Math.min(4, pool.length);
+    for (let attempt = 0; attempt < tries; attempt += 1) {
+      const chosen = pool[Math.floor(Math.random() * pool.length)];
+      const openPath = this.navGrid.findPath(
+        this.position.x,
+        this.position.z,
+        chosen.x,
+        chosen.z,
+        zone.swingingDoors,
+        zone.colliders,
+        false
+      );
+      if (openPath && openPath.length > 0) {
+        this.targetPos.set(chosen.x, chosen.z);
+        this.waypoints = openPath;
+        this.waypointIdx = 0;
+        return;
+      }
+      const doorPath = this.navGrid.findPath(
+        this.position.x,
+        this.position.z,
+        chosen.x,
+        chosen.z,
+        zone.swingingDoors,
+        zone.colliders,
+        true
+      );
+      if (doorPath && doorPath.length > 0) {
+        this.targetPos.set(chosen.x, chosen.z);
+        this.waypoints = doorPath;
+        this.waypointIdx = 0;
+        return;
+      }
+      this.blacklistTarget(chosen.x, chosen.z, 18.0);
     }
-
-    const doorPath = this.navGrid.findPath(
-      this.position.x,
-      this.position.z,
-      chosen.x,
-      chosen.z,
-      zone.swingingDoors,
-      zone.colliders,
-      true
-    );
-    this.waypoints = doorPath && doorPath.length > 0 ? doorPath : [];
+    this.waypoints = [];
     this.waypointIdx = 0;
   }
 
@@ -2502,7 +2678,7 @@ export class SurgeonDirector {
     this.lastElapsed = elapsed;
     this.lastDifficulty = ctx.difficulty;
     this.directorCeilingGraceTimer = Math.max(0, this.directorCeilingGraceTimer - dt);
-    // TODO(Part 2 / Chapel): Ceiling & wall-crawling unlocks once Blake obtains crucifix-v1.glb (hasChapelCrucifix === true).
+    this.stuckRecoverCooldown = Math.max(0, this.stuckRecoverCooldown - dt);
     this.allowCeilingHunt = Boolean(ctx.allowCeilingHunt) && !this.isFirstLoungeHunt;
     this.lastShadowAllowed = ctx.allowGhostShadow ?? !ctx.isSoftwareGl;
     if (this.asset && this.lastAppliedMeshShadow !== this.lastShadowAllowed) {
@@ -2981,9 +3157,15 @@ export class SurgeonDirector {
           }
 
           if (this.unseenSearchTimer >= SurgeonDirector.UNSEEN_SEARCH_DURATION) {
-            // Stage vanish point right in front of the player's hiding spot!
+            // Stage vanish point at a verified clear cell in front of the player's hiding spot
             if (ctx.activeLocker) {
-              this.unseenVanishSpot = { ...ctx.activeLocker.standPos };
+              this.unseenVanishSpot = this.navGrid.resolveSafeOpenPos(
+                ctx.activeLocker.standPos.x,
+                ctx.activeLocker.standPos.z,
+                zone.swingingDoors,
+                zone.colliders,
+                6
+              );
               this.unseenVanishLook = { ...ctx.activeLocker.lookPos };
             } else {
               const lx = ctx.playerLookDir?.x ?? 0;
@@ -3007,7 +3189,13 @@ export class SurgeonDirector {
                   }
                 }
               }
-              this.unseenVanishSpot = { x: vx, z: vz };
+              this.unseenVanishSpot = this.navGrid.resolveSafeOpenPos(
+                vx,
+                vz,
+                zone.swingingDoors,
+                zone.colliders,
+                6
+              );
               this.unseenVanishLook = { x: playerPos.x, z: playerPos.z };
             }
             const vRoute =
@@ -3029,8 +3217,11 @@ export class SurgeonDirector {
                 zone.colliders,
                 true
               );
+            this.hasCeilingJumpedDown = true;
+            this.ceilingBlend = Math.min(this.ceilingBlend, 0.25);
             this.waypoints = vRoute && vRoute.length > 0 ? vRoute : [{ ...this.unseenVanishSpot }];
             this.waypointIdx = 0;
+            this.unseenSearchStuckTimer = 0;
             this.unseenSearchApproachTimer = 7.0;
             this.unseenSearchPhase = 'approach_vanish';
             this.setPose('walk', 0.24);
@@ -3047,37 +3238,82 @@ export class SurgeonDirector {
             return;
           }
 
+          // Post-crucifix unseen search: crawl on ceiling while sweeping halls, drop to floor when searching close to rooms/lockers
+          if (this.allowCeilingHunt && !this.hasCeilingJumpedDown && distToPlayerNow <= 10.5) {
+            this.triggerCeilingJumpDown(playerPos);
+          }
+
           if (this.waypoints.length === 0 || this.waypointIdx >= this.waypoints.length) {
             let pickedTarget: { x: number; z: number } | null = null;
-            // First leg: actively sweep toward the locker door / last noise spot so the player hears him searching close by
             if (!this.unseenSearchFirstLegDone) {
               this.unseenSearchFirstLegDone = true;
               if (ctx.activeLocker) {
-                pickedTarget = { ...ctx.activeLocker.standPos };
+                pickedTarget = this.navGrid.resolveSafeOpenPos(
+                  ctx.activeLocker.standPos.x,
+                  ctx.activeLocker.standPos.z,
+                  zone.swingingDoors,
+                  zone.colliders,
+                  6
+                );
               } else if (ctx.loudNoisePos) {
-                pickedTarget = { ...ctx.loudNoisePos };
+                pickedTarget = this.navGrid.resolveSafeOpenPos(
+                  ctx.loudNoisePos.x,
+                  ctx.loudNoisePos.z,
+                  zone.swingingDoors,
+                  zone.colliders,
+                  6
+                );
               }
             }
             if (!pickedTarget) {
               const tightPts = this.navGrid.patrolPoints.filter((p) => {
+                if (this.isTargetBlacklisted(p.x, p.z)) return false;
                 const dPlayer = Math.hypot(p.x - playerPos.x, p.z - playerPos.z);
                 const dSelf = Math.hypot(p.x - this.position.x, p.z - this.position.z);
-                return dPlayer >= 1.4 && dPlayer <= 8.5 && dSelf >= 0.9;
+                return dPlayer >= 1.2 && dPlayer <= 10.5 && dSelf >= 0.9;
               });
               const widerPts =
                 tightPts.length > 0
                   ? tightPts
                   : this.navGrid.patrolPoints.filter((p) => {
+                      if (this.isTargetBlacklisted(p.x, p.z)) return false;
                       const dPlayer = Math.hypot(p.x - playerPos.x, p.z - playerPos.z);
                       const dSelf = Math.hypot(p.x - this.position.x, p.z - this.position.z);
-                      return dPlayer >= 1.2 && dPlayer <= 13.5 && dSelf >= 0.7;
+                      return dPlayer >= 1.0 && dPlayer <= 16.5 && dSelf >= 0.7;
                     });
               const pool = widerPts.length > 0 ? widerPts : this.navGrid.patrolPoints;
-              if (pool.length > 0) {
-                pickedTarget = pool[Math.floor(Math.random() * pool.length)];
+              const maxTries = Math.min(4, pool.length);
+              for (let attempt = 0; attempt < maxTries; attempt += 1) {
+                const candidate = pool[Math.floor(Math.random() * pool.length)];
+                const route =
+                  this.navGrid.findPath(
+                    this.position.x,
+                    this.position.z,
+                    candidate.x,
+                    candidate.z,
+                    zone.swingingDoors,
+                    zone.colliders,
+                    false
+                  ) ??
+                  this.navGrid.findPath(
+                    this.position.x,
+                    this.position.z,
+                    candidate.x,
+                    candidate.z,
+                    zone.swingingDoors,
+                    zone.colliders,
+                    true
+                  );
+                if (route && route.length > 0) {
+                  pickedTarget = candidate;
+                  this.waypoints = route;
+                  this.waypointIdx = 0;
+                  this.unseenSearchStuckTimer = 0;
+                  break;
+                }
+                this.blacklistTarget(candidate.x, candidate.z, 18.0);
               }
-            }
-            if (pickedTarget) {
+            } else {
               const route =
                 this.navGrid.findPath(
                   this.position.x,
@@ -3097,9 +3333,14 @@ export class SurgeonDirector {
                   zone.colliders,
                   true
                 );
-              this.waypoints = route && route.length > 0 ? route : [pickedTarget];
-              this.waypointIdx = 0;
-              this.unseenSearchStuckTimer = 0;
+              if (route && route.length > 0) {
+                this.waypoints = route;
+                this.waypointIdx = 0;
+                this.unseenSearchStuckTimer = 0;
+              } else {
+                this.recoverFromStuck(zone, pickedTarget);
+                this.waypoints = [];
+              }
             }
           }
 
@@ -3119,7 +3360,8 @@ export class SurgeonDirector {
               const dirX = wx / distWp;
               const dirZ = wz / distWp;
               this.faceDirection(dirX, dirZ, dt, 7.8);
-              const step = Math.min(distWp, 1.82 * dt);
+              const searchSpeed = this.allowCeilingHunt ? 2.08 : 1.88;
+              const step = Math.min(distWp, searchSpeed * dt);
               const nx = this.position.x + dirX * step;
               const nz = this.position.z + dirZ * step;
               const blk = isEnemyPosBlocked(nx, nz, zone.colliders, zone.swingingDoors);
@@ -3132,7 +3374,7 @@ export class SurgeonDirector {
                 ctx.onOpenDoor(blk.door, this.position);
                 this.unseenSearchStuckTimer = 0;
               } else {
-                // Slide cleanly past desks/corners instead of freezing silently
+                // Slide cleanly past desks/corners/elevator alcove walls instead of freezing
                 const sx = isEnemyPosBlocked(this.position.x + dirX * step, this.position.z, zone.colliders, zone.swingingDoors);
                 const sz = isEnemyPosBlocked(this.position.x, this.position.z + dirZ * step, zone.colliders, zone.swingingDoors);
                 if (!sx.blocked) {
@@ -3145,17 +3387,18 @@ export class SurgeonDirector {
                   this.unseenSearchStuckTimer = 0;
                 } else {
                   this.unseenSearchStuckTimer += dt;
-                  if (this.unseenSearchStuckTimer >= 0.45) {
+                  if (this.unseenSearchStuckTimer >= 0.5) {
+                    this.recoverFromStuck(zone, wp);
                     this.waypoints = [];
                     this.unseenSearchStuckTimer = 0;
-                    this.unseenSearchPause = 0.25;
+                    this.unseenSearchPause = 0.2;
                   }
                 }
               }
             }
           }
           if (movedSpeed > 0.2) {
-            this.setPose('walk', 0.22);
+            this.setPose(this.allowCeilingHunt && !this.hasCeilingJumpedDown ? 'crawl' : 'walk', 0.22);
             this.stepDistAccum += movedSpeed * dt;
             if (this.stepDistAccum >= 0.76) {
               this.stepDistAccum = 0;
@@ -3217,9 +3460,17 @@ export class SurgeonDirector {
                 if (!sx.blocked) {
                   this.position.x += dirX * step;
                   movedSpeed = step / Math.max(0.0001, dt);
+                  this.unseenSearchStuckTimer = 0;
                 } else if (!sz.blocked) {
                   this.position.z += dirZ * step;
                   movedSpeed = step / Math.max(0.0001, dt);
+                  this.unseenSearchStuckTimer = 0;
+                } else {
+                  this.unseenSearchStuckTimer += dt;
+                  if (this.unseenSearchStuckTimer >= 0.48) {
+                    this.recoverFromStuck(zone, wp);
+                    this.unseenSearchStuckTimer = 0;
+                  }
                 }
               }
             }
@@ -3583,7 +3834,7 @@ export class SurgeonDirector {
       !ctx.playerInvisible &&
       !ctx.playerHidden &&
       hasLos &&
-      distToPlayer <= 8.0
+      distToPlayer <= 9.0
     ) {
       this.targetPos.set(playerPos.x, playerPos.z);
       this.state = 'chase';
@@ -3596,8 +3847,9 @@ export class SurgeonDirector {
       this.allowCeilingHunt &&
       this.hasCeilingJumpedDown &&
       this.state === 'patrol' &&
+      !ctx.playerHidden &&
       !hasLos &&
-      distToPlayer > 15.0
+      distToPlayer > 14.0
     ) {
       this.hasCeilingJumpedDown = false;
     }
@@ -3636,7 +3888,13 @@ export class SurgeonDirector {
       this.lockerInspectCooldown = this.isFirstLoungeHunt ? 4.5 : repeatedUses >= 2 ? 4.0 : 7.0;
       const inspectChance = repeatedUses >= 2 ? 1.0 : this.isFirstLoungeHunt ? 0.88 : 0.68;
       if (Math.random() < inspectChance) {
-        const stand = ctx.activeLocker.standPos;
+        const stand = this.navGrid.resolveSafeOpenPos(
+          ctx.activeLocker.standPos.x,
+          ctx.activeLocker.standPos.z,
+          zone.swingingDoors,
+          zone.colliders,
+          6
+        );
         const route =
           this.navGrid.findPath(
             this.position.x,
@@ -3658,9 +3916,10 @@ export class SurgeonDirector {
           );
         if (route && route.length > 0) {
           this.lockerInspectedInHaunt = true;
+          this.hasCeilingJumpedDown = true;
           this.state = 'inspect_locker';
           this.inspectSubPhase = 'approach';
-          this.inspectLockerTarget = ctx.activeLocker;
+          this.inspectLockerTarget = { ...ctx.activeLocker, standPos: stand };
           this.targetPos.set(stand.x, stand.z);
           this.waypoints = route;
           this.waypointIdx = 0;
@@ -3823,10 +4082,10 @@ export class SurgeonDirector {
       this.isFirstLoungeHunt && this.state === 'chase'
         ? 1.95
         : this.state === 'chase'
-          ? speeds.chase
+          ? speeds.chase * (this.allowCeilingHunt ? 1.12 : 1.0)
           : this.state === 'investigate' || this.state === 'inspect_locker'
-            ? speeds.inv
-            : speeds.patrol;
+            ? speeds.inv * (this.allowCeilingHunt ? 1.1 : 1.0)
+            : speeds.patrol * (this.allowCeilingHunt ? 1.1 : 1.0);
 
     const isCeilingMode =
       this.allowCeilingHunt &&
@@ -3941,11 +4200,14 @@ export class SurgeonDirector {
               actualSpeed = moveSpeed * 0.75;
             } else {
               this.stuckTimer += dt;
-              if (this.stuckTimer > 0.45) {
+              if (this.stuckTimer > 0.5) {
                 this.stuckTimer = 0;
+                this.recoverFromStuck(zone, wp);
                 this.waypoints = [];
                 this.pathTimer = 0;
-                if (this.state === 'patrol') {
+                if (this.state === 'patrol' || this.state === 'inspect_locker') {
+                  this.state = 'patrol';
+                  this.inspectLockerTarget = null;
                   this.pickNextPatrolTarget(zone);
                 } else if (this.state !== 'chase') {
                   this.state = 'patrol';
